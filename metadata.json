@@ -1,0 +1,6 @@
+{
+  "name": "Corallia Power-Ups",
+  "description": "A coral reef themed live power-up control board and house leaderboard for the three-round Corallia mass game, synced in real time across devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

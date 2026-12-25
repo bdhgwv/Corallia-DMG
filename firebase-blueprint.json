@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "PowerUpUse": {
+      "title": "PowerUpUse",
+      "description": "Tracks whether a CG has earned, activated, or stopped a specific power-up in a round.",
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer",
+          "description": "Round index (0, 1, or 2)."
+        },
+        "cg": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[AEIOU][1-6]$",
+          "description": "CG code combining house letter and group number."
+        },
+        "powerId": {
+          "type": "string",
+          "enum": ["immunity", "any", "shield", "move", "twin"],
+          "description": "Power-up identifier."
+        },
+        "earned": {
+          "type": "boolean",
+          "description": "Whether the CG has earned this power-up."
+        },
+        "start": {
+          "type": "integer",
+          "description": "Unix epoch milliseconds when the power-up was activated."
+        },
+        "end": {
+          "type": "integer",
+          "description": "Unix epoch milliseconds when the power-up countdown ends."
+        },
+        "stopped": {
+          "type": "boolean",
+          "description": "Whether a game master manually stopped the active power-up."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest state transition."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified user who performed the update."
+        }
+      },
+      "required": ["round", "cg", "powerId", "earned", "updatedAt", "updatedBy"]
+    },
+    "GameSettings": {
+      "title": "GameSettings",
+      "description": "Shared duration configuration and control access flag for all devices.",
+      "type": "object",
+      "properties": {
+        "dur": {
+          "type": "object",
+          "description": "Duration in seconds for each of the five power-ups (1 to 600)."
+        },
+        "allowAllVerified": {
+          "type": "boolean",
+          "description": "When true, any verified signed-in user may control the board; when false, only the admin can."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last settings update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified user who changed settings."
+        }
+      },
+      "required": ["dur", "allowAllVerified", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/uses/{useId}": {
+      "schema": { "$ref": "#/entities/PowerUpUse" },
+      "description": "Live state for every CG power-up in each round (earned, active countdown, stopped, or spent)."
+    },
+    "/config/settings": {
+      "schema": { "$ref": "#/entities/GameSettings" },
+      "description": "Singleton shared power-up durations and controller access policy."
+    }
+  }
+}
