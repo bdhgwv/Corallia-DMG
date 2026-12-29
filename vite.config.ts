@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Corallia-DMG/'
+    base: '/Corallia-DMG/',
     plugins: [
       react(),
       tailwindcss(),
